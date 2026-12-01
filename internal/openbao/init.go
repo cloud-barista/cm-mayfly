@@ -586,11 +586,18 @@ func reconcileCbTumblebugCheckout(cbDir, gitTag string) error {
 				"Commit or discard the changes and run `git -C %s checkout %s`, or remove the directory and run the command again",
 			cbDir, describeCheckout(tag, commit), gitTag, cbDir, gitTag)
 	}
+	// The checkout was cloned for an earlier lineup, so the tag the current
+	// docker-compose.yaml runs is normally not in it yet. Fetch it rather than
+	// stopping: the image side already follows the compose tag on its own, and
+	// the source has to match it.
 	if !common.GitTagExists(cbDir, gitTag) {
-		return fmt.Errorf(
-			"cb-tumblebug at %s is on %s but %s is required, and that tag is not present in the local checkout. "+
-				"Run `git -C %s fetch --tags && git -C %s checkout %s`, or remove the directory and run the command again",
-			cbDir, describeCheckout(tag, commit), gitTag, cbDir, cbDir, gitTag)
+		fmt.Printf("  Fetching cb-tumblebug %s from origin ...\n", gitTag)
+		if err := common.GitFetchTag(cbDir, gitTag); err != nil {
+			return fmt.Errorf(
+				"cb-tumblebug at %s is on %s but %s is required, and that tag could not be fetched: %w. "+
+					"Run `git -C %s fetch --tags && git -C %s checkout %s`, or remove the directory and run the command again",
+				cbDir, describeCheckout(tag, commit), gitTag, err, cbDir, cbDir, gitTag)
+		}
 	}
 
 	fmt.Printf("  Switching cb-tumblebug to %s ...\n", gitTag)
