@@ -519,8 +519,8 @@ services:
   # (Not required) https://github.com/cloud-barista/cm-butterfly/tree/main/api/conf/authsetting.yaml.sample to authsetting.yaml
   # https://hub.docker.com/r/cloudbaristaorg/cm-butterfly-api
   cm-butterfly-api:
-    # image: cloudbaristaorg/cm-butterfly-api:0.6.0
-    image: cloudbaristaorg/cm-butterfly-api:edge
+    image: cloudbaristaorg/cm-butterfly-api:0.6.1
+    # image: cloudbaristaorg/cm-butterfly-api:edge
     container_name: cm-butterfly-api
     logging: *default-logging
     pull_policy: always
@@ -591,8 +591,8 @@ services:
   # https://github.com/cloud-barista/cm-butterfly/blob/main/front/nginx.conf
   # https://hub.docker.com/r/cloudbaristaorg/cm-butterfly-front
   cm-butterfly-front:
-    # image: cloudbaristaorg/cm-butterfly-front:0.6.0
-    image: cloudbaristaorg/cm-butterfly-front:edge
+    image: cloudbaristaorg/cm-butterfly-front:0.6.1
+    # image: cloudbaristaorg/cm-butterfly-front:edge
 
     container_name: cm-butterfly-front
     logging: *default-logging
