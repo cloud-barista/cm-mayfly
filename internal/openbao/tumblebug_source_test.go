@@ -130,8 +130,9 @@ func TestReconcileRefusesDirtyStaleCheckout(t *testing.T) {
 	}
 }
 
-// TestReconcileRefusesWhenTagAbsent: the wanted release is not in this
-// checkout at all, so there is nothing safe to switch to.
+// TestReconcileRefusesWhenTagAbsent: the wanted release is neither in this
+// checkout nor obtainable from origin (here there is no origin at all), so
+// there is nothing safe to switch to.
 func TestReconcileRefusesWhenTagAbsent(t *testing.T) {
 	dir := fakeTumblebugCheckout(t)
 	runGit(t, dir, "checkout", "-q", "v0.12.22")
@@ -140,8 +141,52 @@ func TestReconcileRefusesWhenTagAbsent(t *testing.T) {
 	if err == nil {
 		t.Fatal("a checkout missing the wanted tag was accepted silently")
 	}
-	if !strings.Contains(err.Error(), "not present in the local checkout") {
-		t.Errorf("error should explain the tag is missing, got: %v", err)
+	for _, want := range []string{"v0.99.0", "could not be fetched", "fetch --tags"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("error should mention %q, got: %v", want, err)
+		}
+	}
+	if got := runGit(t, dir, "describe", "--exact-match", "--tags", "HEAD"); got != "v0.12.22" {
+		t.Errorf("the checkout moved although the tag was unavailable: now on %q", got)
+	}
+}
+
+// TestReconcileFetchesTagReleasedAfterClone is the lineup-upgrade case: the
+// checkout was cloned for an older release, and the release docker-compose.yaml
+// now runs was published upstream afterwards. The tag has to be fetched and
+// switched to without anyone running git by hand.
+func TestReconcileFetchesTagReleasedAfterClone(t *testing.T) {
+	upstream := fakeTumblebugCheckout(t)
+	parent := t.TempDir()
+	runGit(t, parent, "clone", "-q", "--branch", "v0.12.22", upstream, "cb-tumblebug")
+	dir := filepath.Join(parent, "cb-tumblebug")
+
+	// A release published after the clone.
+	script := filepath.Join(upstream, "init", "openbao", "openbao-init.sh")
+	runGit(t, upstream, "checkout", "-q", "main")
+	if err := os.WriteFile(script, []byte("#!/bin/sh\necho v0.13.0\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	runGit(t, upstream, "add", ".")
+	runGit(t, upstream, "commit", "-q", "-m", "v0.13.0")
+	runGit(t, upstream, "tag", "v0.13.0")
+
+	if out := runGit(t, dir, "tag", "-l", "v0.13.0"); out != "" {
+		t.Fatalf("test setup: the clone should not know v0.13.0 yet, got %q", out)
+	}
+
+	if err := reconcileCbTumblebugCheckout(dir, "v0.13.0"); err != nil {
+		t.Fatalf("a tag published after the clone should have been fetched, got: %v", err)
+	}
+	if got := runGit(t, dir, "describe", "--exact-match", "--tags", "HEAD"); got != "v0.13.0" {
+		t.Fatalf("checkout was not switched: on %q", got)
+	}
+	body, err := os.ReadFile(filepath.Join(dir, "init", "openbao", "openbao-init.sh"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(body), "v0.13.0") {
+		t.Errorf("the old release's openbao-init.sh is still on disk: %q", body)
 	}
 }
 

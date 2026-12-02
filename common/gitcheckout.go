@@ -1,6 +1,7 @@
 package common
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
@@ -16,10 +17,23 @@ import (
 // from $HOME, and a shell would re-parse whatever that contains — a space alone
 // breaks the unquoted form, and a $(…) sequence in it would be executed.
 // Dropping the shell removes the question entirely.
+//
+// When git fails, the returned error carries what git printed on stderr. An
+// exec.ExitError on its own renders as "exit status 1", which tells the user
+// nothing about why a checkout or fetch was refused.
 func GitOutputInDir(dir string, args ...string) ([]byte, error) {
 	cmd := exec.Command("git", args...) // #nosec G204 -- arguments are passed as a vector, never re-parsed by a shell
 	cmd.Dir = dir
-	return cmd.Output()
+	out, err := cmd.Output()
+	if err != nil {
+		var exitErr *exec.ExitError
+		if errors.As(err, &exitErr) {
+			if msg := strings.TrimSpace(string(exitErr.Stderr)); msg != "" {
+				return out, fmt.Errorf("%w: %s", err, msg)
+			}
+		}
+	}
+	return out, err
 }
 
 // GitCheckoutVersion reports which release a git checkout is sitting on.
@@ -81,4 +95,22 @@ func GitTagExists(dir, tag string) bool {
 		return false
 	}
 	return strings.TrimSpace(string(out)) == tag
+}
+
+// GitFetchTag fetches a single release tag from the checkout's origin remote.
+//
+// A cb-tumblebug checkout is cloned once and then reused across lineup
+// upgrades, so the tag a newer docker-compose.yaml asks for is usually not in
+// it yet. Only that one tag is fetched: pulling every tag is slower and could
+// collide with tags the user created locally. After a successful fetch the tag
+// is checked again, so a name that does not exist upstream is reported here
+// rather than surfacing later as a failed checkout.
+func GitFetchTag(dir, tag string) error {
+	if _, err := GitOutputInDir(dir, "fetch", "--no-tags", "origin", "tag", tag); err != nil {
+		return fmt.Errorf("could not fetch tag %s from origin into %s: %w", tag, dir, err)
+	}
+	if !GitTagExists(dir, tag) {
+		return fmt.Errorf("tag %s is still not present in %s after fetching from origin", tag, dir)
+	}
+	return nil
 }

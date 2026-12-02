@@ -496,9 +496,18 @@ func showMenuAndHandleChoice(cbTumblebugDir, gitTag, targetDir, originalDir, exi
 func switchToVersion(cbTumblebugDir, gitTag string) error {
 	fmt.Printf("Switching to version %s...\n", gitTag)
 
+	// The directory was cloned for an earlier lineup, so the tag the running
+	// cb-tumblebug uses is usually not present locally yet.
+	if !common.GitTagExists(cbTumblebugDir, gitTag) {
+		fmt.Printf("Tag %s is not in the local checkout. Fetching it from origin...\n", gitTag)
+		if err := common.GitFetchTag(cbTumblebugDir, gitTag); err != nil {
+			return fmt.Errorf("failed to fetch version %s: %w", gitTag, err)
+		}
+	}
+
 	output, err := common.GitOutputInDir(cbTumblebugDir, "checkout", gitTag)
 	if err != nil {
-		return fmt.Errorf("failed to checkout version %s: %v", gitTag, err)
+		return fmt.Errorf("failed to checkout version %s: %w", gitTag, err)
 	}
 
 	fmt.Printf("Successfully switched to version %s\n", gitTag)

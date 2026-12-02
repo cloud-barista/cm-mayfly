@@ -180,3 +180,46 @@ func TestGitTagExists(t *testing.T) {
 		t.Error("a tag prefix was accepted as a tag")
 	}
 }
+
+// TestGitOutputInDirReportsGitStderr: a failing git command must say why. The
+// bare exec error renders as "exit status 1" and hides git's own message.
+func TestGitOutputInDirReportsGitStderr(t *testing.T) {
+	dir, _, _ := gitRepoWithTags(t)
+	_, err := GitOutputInDir(dir, "checkout", "v9.9.9")
+	if err == nil {
+		t.Fatal("checking out a missing tag succeeded")
+	}
+	if !strings.Contains(err.Error(), "v9.9.9") || !strings.Contains(err.Error(), "did not match") {
+		t.Errorf("error should carry git's message, got: %v", err)
+	}
+}
+
+// TestGitFetchTag: a tag published on origin after the clone is fetched, and
+// only that tag; a name origin does not have fails with git's reason.
+func TestGitFetchTag(t *testing.T) {
+	upstream, _, _ := gitRepoWithTags(t)
+	parent := t.TempDir()
+	runGit(t, parent, "clone", "-q", "--no-tags", upstream, "clone")
+	dir := filepath.Join(parent, "clone")
+
+	runGit(t, upstream, "tag", "v0.14.0")
+	runGit(t, upstream, "tag", "v0.15.0")
+
+	if err := GitFetchTag(dir, "v0.14.0"); err != nil {
+		t.Fatalf("fetching a tag present on origin failed: %v", err)
+	}
+	if !GitTagExists(dir, "v0.14.0") {
+		t.Error("the fetched tag is not present locally")
+	}
+	if GitTagExists(dir, "v0.15.0") {
+		t.Error("an unrelated tag was fetched along with the wanted one")
+	}
+
+	err := GitFetchTag(dir, "v9.9.9")
+	if err == nil {
+		t.Fatal("fetching a tag origin does not have succeeded")
+	}
+	if !strings.Contains(err.Error(), "v9.9.9") {
+		t.Errorf("error should name the tag, got: %v", err)
+	}
+}
