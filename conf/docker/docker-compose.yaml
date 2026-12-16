@@ -456,7 +456,7 @@ services:
   # And remove the conf-related comments in the volumes settings below.
   cm-beetle:
     # image: cloudbaristaorg/cm-beetle:edge
-    image: cloudbaristaorg/cm-beetle:0.6.7
+    image: cloudbaristaorg/cm-beetle:0.6.8
     container_name: cm-beetle
     logging: *default-logging
     pull_policy: always
