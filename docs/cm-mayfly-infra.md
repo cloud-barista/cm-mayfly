@@ -244,28 +244,58 @@ $ ./mayfly infra info --human
 ```
 [Cloud-Migrator Service Status]
 
-┌───────────────────────┬──────────────┬──────────────┬──────────┬──────────────┬──────────────┬─────────────────┐
-│SERVICE                │VERSION       │STATUS        │HEALTHY   │INTERNAL      │EXTERNAL      │IMAGE SIZE       │
-├───────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
-│cb-spider              │0.14.1        │running       │✓         │1024          │1024          │436MB            │
-│cb-tumblebug           │0.12.30       │running       │✓         │1323          │1323          │146MB            │
-│cb-tumblebug-etcd      │v3.6.11       │running       │✓         │2379-2380     │2379-2380     │60.4MB           │
-│cb-tumblebug-postgres  │16-alpine     │running       │✓         │5432          │6432          │281MB            │
-│cb-mapui               │0.12.56       │running       │✓         │1324          │1324          │422MB            │
-│cm-beetle              │0.6.0         │running       │✓         │8056          │8056          │138MB            │
-│cm-butterfly-api       │0.6.0         │running       │✓         │4000          │4000          │94.4MB           │
-│cm-butterfly-front     │0.6.0         │running       │✓         │80            │80            │54.6MB           │
-│cm-butterfly-db        │14-alpine     │running       │✓         │5432          │543           │278MB            │
-│cm-honeybee            │0.6.0         │running       │✓         │8081          │8081          │56.2MB           │
-│cm-damselfly           │0.6.1         │running       │✓         │8088          │8088          │100MB            │
-│cm-cicada              │0.6.0         │running       │✓         │8083          │8083          │890MB            │
-│airflow-redis          │7.2-alpine    │running       │✓         │6379          │6379          │40.9MB           │
-│airflow-mysql          │8.0-debian    │running       │✓         │3306          │3306          │610MB            │
-│airflow-server         │0.6.0         │running       │✓         │5555          │5555          │1.57GB           │
-│cm-grasshopper         │0.6.0         │running       │✓         │8084          │8084          │448MB            │
-│cm-ant                 │0.6.0         │running       │✓         │8880          │8880          │192MB            │
-│ant-postgres           │latest-pg16   │running       │✓         │5432          │5432          │1.04GB           │
-└───────────────────────┴──────────────┴──────────────┴──────────┴──────────────┴──────────────┴─────────────────┘
+┌───────────────────────┬───────────────┬──────────────┬──────────┬──────────────┬──────────────┬─────────────────┐
+│SERVICE                │VERSION        │STATUS        │HEALTHY   │INTERNAL      │EXTERNAL      │IMAGE SIZE       │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│🎯 Core Infrastructure                                                                                           │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│cb-mapui               │0.14.0 ✓       │running       │✓         │1324          │1324          │310MB            │
+│cb-spider              │0.14.1 ✓       │running       │✓         │1024          │1024          │718MB            │
+│cb-tumblebug           │0.14.1 ✓       │running       │✓         │1323          │1323          │254MB            │
+│mc-terrarium           │0.1.4 ✓        │running       │✓         │8055          │8055          │202MB            │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│🧩 C-Mig Frameworks                                                                                              │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│cm-ant                 │0.7.0 ✓        │running       │✓         │8880          │8880          │328MB            │
+│cm-beetle              │0.7.0 ✓        │running       │✓         │8056          │8056          │267MB            │
+│cm-damselfly           │0.7.0 ✓        │running       │✓         │8088          │8088          │152MB            │
+│cm-grasshopper         │0.7.3 ✓        │running       │✓         │8084          │8084          │866MB            │
+│cm-honeybee            │0.7.3 ✓        │running       │✓         │8081          │8081          │1.18GB           │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│🖥️ Web Console                                                                                                   │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│cm-butterfly-api       │0.7.0 ✓        │running       │✓         │4000          │4000          │69.2MB           │
+│cm-butterfly-db        │14-alpine ✓    │running       │✓         │5432          │543           │415MB            │
+│cm-butterfly-front     │0.7.0 ✓        │running       │✓         │80            │80            │124MB            │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│⚙️ Workflow Engine                                                                                               │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│airflow-mysql          │8.0-debian ✓   │running       │✓         │3306          │3306          │817MB            │
+│airflow-redis          │7.2-alpine ✓   │running       │✓         │6379          │6379          │57.6MB           │
+│airflow-server         │0.7.4 ✓        │running       │✓         │5555          │5555          │1.6GB            │
+│cm-cicada              │0.7.4 ✓        │running       │✓         │8083          │8083          │1.29GB           │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│🔐 Secrets                                                                                                       │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│openbao                │2.5.1 ✓        │running       │✓         │8200          │8200          │275MB            │
+│openbao-honeybee       │2.5.1 ✓        │running       │✓         │-             │-             │275MB            │
+│openbao-unseal         │3.20 ✓         │running       │✓         │-             │-             │12.2MB           │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│🗄️ Data Stores                                                                                                   │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│ant-postgres           │latest-pg16 ✓  │running       │✓         │5432          │5432          │2.73GB           │
+│cb-spider-postgres     │16-alpine ✓    │running       │✓         │-             │-             │435MB            │
+│cb-tumblebug-etcd      │v3.6.11 ✓      │running       │✓         │2379-2380     │2379-2380     │90.5MB           │
+│cb-tumblebug-postgres  │16-alpine ✓    │running       │✓         │5432          │6432          │435MB            │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│📦 Object Storage                                                                                                │
+├───────────────────────┼───────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│cm-grasshopper-rustfs  │latest ✓       │running       │✓         │-             │-             │1.1GB            │
+└───────────────────────┴───────────────┴──────────────┴──────────┴──────────────┴──────────────┴─────────────────┘
+Legend:
+✓ Running on this version
+✗ Not running on this version (stopped, or image not installed locally)
+<- Version actually running, where it differs from docker-compose.yaml
 ```
 
 #### --human 옵션 사용 (특정 서비스 + 의존성)
@@ -279,17 +309,39 @@ $ ./mayfly infra info -s cb-tumblebug --human
 ┌──────────────────────┬──────────────┬──────────────┬──────────┬──────────────┬──────────────┬─────────────────┐
 │SERVICE               │VERSION       │STATUS        │HEALTHY   │INTERNAL      │EXTERNAL      │IMAGE SIZE       │
 ├──────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
-│cb-tumblebug          │0.14.1        │running       │✓         │1323          │1323          │146MB            │
+│🎯 Core Infrastructure                                                                                         │
+├──────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│cb-tumblebug          │0.14.1 ✓      │running       │✓         │1323          │1323          │254MB            │
 └──────────────────────┴──────────────┴──────────────┴──────────┴──────────────┴──────────────┴─────────────────┘
+Legend:
+✓ Running on this version
+✗ Not running on this version (stopped, or image not installed locally)
+<- Version actually running, where it differs from docker-compose.yaml
 
 📦 Dependency Services:
 ┌───────────────────────┬──────────────┬──────────────┬──────────┬──────────────┬──────────────┬─────────────────┐
 │SERVICE                │VERSION       │STATUS        │HEALTHY   │INTERNAL      │EXTERNAL      │IMAGE SIZE       │
 ├───────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
-│cb-tumblebug-etcd      │v3.6.11       │running       │✓         │2379-2380     │2379-2380     │60.4MB           │
-│cb-spider              │0.14.1        │running       │✓         │1024          │1024          │436MB            │
-│cb-tumblebug-postgres  │16-alpine     │running       │✓         │5432          │6432          │281MB            │
+│🎯 Core Infrastructure                                                                                          │
+├───────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│cb-spider              │0.14.1 ✓      │running       │✓         │1024          │1024          │718MB            │
+│mc-terrarium           │0.1.4 ✓       │running       │✓         │8055          │8055          │202MB            │
+├───────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│🔐 Secrets                                                                                                      │
+├───────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│openbao                │2.5.1 ✓       │running       │✓         │8200          │8200          │275MB            │
+│openbao-unseal         │3.20 ✓        │running       │✓         │-             │-             │12.2MB           │
+├───────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│🗄️ Data Stores                                                                                                  │
+├───────────────────────┼──────────────┼──────────────┼──────────┼──────────────┼──────────────┼─────────────────┤
+│cb-spider-postgres     │16-alpine ✓   │running       │✓         │-             │-             │435MB            │
+│cb-tumblebug-etcd      │v3.6.11 ✓     │running       │✓         │2379-2380     │2379-2380     │90.5MB           │
+│cb-tumblebug-postgres  │16-alpine ✓   │running       │✓         │5432          │6432          │435MB            │
 └───────────────────────┴──────────────┴──────────────┴──────────┴──────────────┴──────────────┴─────────────────┘
+Legend:
+✓ Running on this version
+✗ Not running on this version (stopped, or image not installed locally)
+<- Version actually running, where it differs from docker-compose.yaml
 ```
 
 #### --test-versions 옵션 사용
@@ -299,26 +351,32 @@ $ ./mayfly infra info --test-versions
 ```
 === Version Extraction Test & Service Status ===
 
-SERVICE              COMPOSE_VERSION STATUS       ACTUAL_VERSION  IMAGE_SIZE
---------------------------------------------------------------------------------
-cb-spider            0.12.42         running      0.12.42         436MB
-cb-tumblebug         0.12.30         running      0.12.30         146MB
-cb-tumblebug-etcd    v3.6.11         running      v3.6.11         60.4MB
-cb-tumblebug-postgres 16-alpine       running      16-alpine       281MB
-cb-mapui             0.12.56         running      0.12.56         422MB
-cm-beetle            0.6.0           running      0.6.0           137MB
-cm-butterfly-api     0.6.0           running      0.6.0           94.4MB
-cm-butterfly-front   0.6.0           Not Running  -               -
-cm-butterfly-db      14-alpine       running      14-alpine       278MB
-cm-honeybee          0.6.0           running      0.6.0           56.2MB
-cm-damselfly         0.6.1           running      0.6.1           100MB
-cm-cicada            0.6.0           running      0.6.0           890MB
-airflow-redis        7.2-alpine      running      7.2-alpine      40.9MB
-airflow-mysql        8.0-debian      running      8.0-debian      610MB
-airflow-server       0.6.0 (Not Downloaded) running      0.5.3           1.57GB
-cm-grasshopper       0.6.0           running      0.6.0           448MB
-cm-ant               0.6.0           running      0.6.0           193MB
-ant-postgres         latest-pg16     running      latest-pg16     1.07GB
+SERVICE               COMPOSE_VERSION STATUS  ACTUAL_VERSION IMAGE_SIZE
+-----------------------------------------------------------------------
+cb-spider             0.14.1          running 0.14.1         718MB
+cb-spider-postgres    16-alpine       running 16-alpine      435MB
+cb-tumblebug          0.14.1          running 0.14.1         254MB
+cb-tumblebug-etcd     v3.6.11         running v3.6.11        90.5MB
+cb-tumblebug-postgres 16-alpine       running 16-alpine      435MB
+cb-mapui              0.14.0          running 0.14.0         310MB
+mc-terrarium          0.1.4           running 0.1.4          202MB
+openbao               2.5.1           running 2.5.1          275MB
+openbao-unseal        3.20            running 3.20           12.2MB
+cm-beetle             0.7.0           running 0.7.0          267MB
+cm-butterfly-api      0.7.0           running 0.7.0          69.2MB
+cm-butterfly-front    0.7.0           running 0.7.0          124MB
+cm-butterfly-db       14-alpine       running 14-alpine      415MB
+cm-honeybee           0.7.3           running 0.7.3          1.18GB
+openbao-honeybee      2.5.1           running 2.5.1          275MB
+cm-damselfly          0.7.0           running 0.7.0          152MB
+cm-cicada             0.7.4           running 0.7.4          1.29GB
+airflow-redis         7.2-alpine      running 7.2-alpine     57.6MB
+airflow-mysql         8.0-debian      running 8.0-debian     817MB
+airflow-server        0.7.4           running 0.7.4          1.6GB
+cm-grasshopper        0.7.3           running 0.7.3          866MB
+cm-grasshopper-rustfs latest          running latest         1.1GB
+cm-ant                0.7.0           running 0.7.0          328MB
+ant-postgres          latest-pg16     running latest-pg16    2.73GB
 
 Legend:
   COMPOSE_VERSION: Version specified in docker-compose.yaml
@@ -335,7 +393,7 @@ Legend:
 - **이미지 관리**: 로컬에 다운로드되지 않은 이미지("Not Downloaded") 확인 가능
 - **버전 불일치 감지**: docker-compose.yaml 버전과 실제 실행 버전이 다른 경우를 쉽게 발견
   - `(Not Downloaded)` 표시는 docker-compose.yaml에 정의된 이미지가 로컬에 없을 때 나타남
-  - 이 경우 실제로는 다른 버전의 이미지로 컨테이너가 실행 중일 수 있음 (예: airflow-server의 경우 0.6.0이 정의되어 있지만 0.5.3으로 실행 중)
+  - 이 경우 실제로는 다른 버전의 이미지로 컨테이너가 실행 중일 수 있음 (예: docker-compose.yaml 은 새 태그를 가리키지만 로컬에는 이전 태그 이미지만 있는 경우)
 
 **--human 옵션의 장점:**
 - **직관적**: docker-compose.yaml에 정의된 모든 서비스가 한눈에 보임
