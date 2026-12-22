@@ -1,6 +1,6 @@
 # v0.7.0
 ### Changelog
-* Move the lineup to the Cloud-Migrator v0.7.0 releases. The C-Mig frameworks run cm-beetle `0.7.0`, cm-butterfly (api and front) `0.7.0`, cm-honeybee `0.7.3`, cm-cicada and airflow-server `0.7.4`, cm-grasshopper `0.7.3`, cm-damselfly `0.7.0` and cm-ant `0.7.0`. The Cloud-Barista components follow what cm-beetle `v0.7.0` lists as its related components: cb-tumblebug `0.14.1`, cb-spider `0.14.1`, cb-mapui `0.14.0`, mc-terrarium `0.1.4`. The pre-releases v0.6.2 through v0.6.13 brought the lineup here a step at a time.
+* Move the lineup to the Cloud-Migrator v0.7.0 releases. The C-Mig frameworks run cm-beetle `0.7.0`, cm-butterfly (api and front) `0.7.0`, cm-honeybee `0.7.3`, cm-cicada and airflow-server `0.7.4`, cm-grasshopper `0.7.3`, cm-damselfly `0.7.0` and cm-ant `0.7.0`. The Cloud-Barista components follow what cm-beetle `v0.7.0` lists as its related components: cb-tumblebug `0.14.1`, cb-spider `0.14.1`, cb-mapui `0.14.0`, mc-terrarium `0.1.4`. The releases v0.6.2 through v0.6.13 brought the lineup here a step at a time.
 * `conf/api.yaml` is regenerated from each subsystem's swagger at those tags. cb-tumblebug `v0.14.1` has no swagger at its tag path, and its entries already follow `0.14.1`.
 * cm-honeybee 0.6.4 and later link the cb-spider drivers and call them directly, so cm-honeybee no longer joins `spider_net` or reads the cb-spider endpoint. The old lines are kept, commented out.
 * cm-beetle paces its calls to cb-tumblebug's retrieval APIs, and its configuration templates carry the log masking and UI settings it reads.
